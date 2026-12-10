@@ -17,7 +17,7 @@ public interface IPersistenciaTiquetes
      * @throws IOException Se lanza esta excepción si hay problemas leyendo el archivo
      * @throws InformacionInconsistenteException Se lanza esta excepción si hay información inconsistente dentro del archivo, o entre el archivo y el estado de la aerolínea
      */
-    public void cargarTiquetes( String archivo, Aerolinea aerolinea ) throws IOException, InformacionInconsistenteException;
+    public void cargarTiquetes(String archivo, Aerolinea aerolinea) throws IOException, InformacionInconsistenteException;
 
     /**
      * Salva en un archivo toda la información sobre los clientes y los tiquetes vendidos por la aerolínea 
@@ -25,6 +25,6 @@ public interface IPersistenciaTiquetes
      * @param aerolinea La aerolínea que tiene la información que se quiere almacenar
      * @throws IOException Se lanza esta excepción si hay problemas escribiendo el archivo
      */
-    public void salvarTiquetes( String archivo, Aerolinea aerolinea ) throws IOException;
+    public void salvarTiquetes(String archivo, Aerolinea aerolinea) throws IOException;
 
 }

@@ -40,13 +40,13 @@ public class PersistenciaTiquetesJson implements IPersistenciaTiquetes
      * @throws InformacionInconsistenteException Se lanza esta excepción si hay información inconsistente dentro del archivo, o entre el archivo y el estado de la aerolínea
      */
     @Override
-    public void cargarTiquetes( String archivo, Aerolinea aerolinea ) throws IOException, InformacionInconsistenteException
+    public void cargarTiquetes(String archivo, Aerolinea aerolinea) throws IOException, InformacionInconsistenteException
     {
-        String jsonCompleto = new String( Files.readAllBytes( new File( archivo ).toPath( ) ) );
-        JSONObject raiz = new JSONObject( jsonCompleto );
+        String jsonCompleto = new String(Files.readAllBytes(new File(archivo).toPath()));
+        JSONObject raiz = new JSONObject(jsonCompleto);
 
-        cargarClientes( aerolinea, raiz.getJSONArray( "clientes" ) );
-        cargarTiquetes( aerolinea, raiz.getJSONArray( "tiquetes" ) );
+        cargarClientes(aerolinea, raiz.getJSONArray("clientes"));
+        cargarTiquetes(aerolinea, raiz.getJSONArray("tiquetes"));
     }
 
     /**
@@ -56,20 +56,20 @@ public class PersistenciaTiquetesJson implements IPersistenciaTiquetes
      * @throws IOException Se lanza esta excepción si hay problemas escribiendo el archivo
      */
     @Override
-    public void salvarTiquetes( String archivo, Aerolinea aerolinea ) throws IOException
+    public void salvarTiquetes(String archivo, Aerolinea aerolinea) throws IOException
     {
-        JSONObject jobject = new JSONObject( );
+        JSONObject jobject = new JSONObject();
 
         // Salvar clientes
-        salvarClientes( aerolinea, jobject );
+        salvarClientes(aerolinea, jobject);
 
         // Salvar tiquetes
-        salvarTiquetes( aerolinea, jobject );
+        salvarTiquetes(aerolinea, jobject);
 
         // Escribir la estructura JSON en un archivo
-        PrintWriter pw = new PrintWriter( archivo );
-        jobject.write( pw, 2, 0 );
-        pw.close( );
+        PrintWriter pw = new PrintWriter(archivo);
+        jobject.write(pw, 2, 0);
+        pw.close();
     }
 
     /**
@@ -78,37 +78,37 @@ public class PersistenciaTiquetesJson implements IPersistenciaTiquetes
      * @param jClientes El elemento JSON donde está la información de los clientes
      * @throws ClienteRepetidoException Lanza esta excepción si alguno de los clientes que se van a cargar tiene el mismo identificador que otro cliente
      */
-    private void cargarClientes( Aerolinea aerolinea, JSONArray jClientes ) throws ClienteRepetidoException
+    private void cargarClientes(Aerolinea aerolinea, JSONArray jClientes) throws ClienteRepetidoException
     {
-        int numClientes = jClientes.length( );
-        for( int i = 0; i < numClientes; i++ )
+        int numClientes = jClientes.length();
+        for(int i = 0; i < numClientes; i++)
         {
-            JSONObject cliente = jClientes.getJSONObject( i );
-            String tipoCliente = cliente.getString( TIPO_CLIENTE );
+            JSONObject cliente = jClientes.getJSONObject(i);
+            String tipoCliente = cliente.getString(TIPO_CLIENTE);
             Cliente nuevoCliente = null;
             // En las siguientes líneas se utilizan dos estrategias para implementar la carga de objetos: en la primera estrategia, la carga de los objetos
             // lo hace alguien externo al objeto que se carga; en la segunda estrategia, los objetos saben cargarse.
             // En general es una mala idea mezclar las dos estrategias: acá lo hacemos para ilustrar las dos posibilidades y mostrar las ventajas y desventajas de cada una.
             // Lo que sí es recomendable es seleccionar una estrategia y usarla consistentemente para cargar y salvar.
-            if( ClienteNatural.NATURAL.equals( tipoCliente ) )
+            if(ClienteNatural.NATURAL.equals(tipoCliente))
             {
                 // 1. En esta estrategia, en ESTA clase se realiza todo lo que tiene que ver con cargar objetos de la clase ClienteNatural
                 // Al revisar el código de la clase ClienteNatural, no hay nada que tenga que ver con cargar o salvar.
                 // En este caso, la persistencia es una preocupación transversal de la que no se ocupa la clase ClienteNatural
-                String nombre = cliente.getString( NOMBRE_CLIENTE );
-                nuevoCliente = new ClienteNatural( nombre );
+                String nombre = cliente.getString(NOMBRE_CLIENTE);
+                nuevoCliente = new ClienteNatural(nombre);
             }
             else
             {
                 // 2. En esta estrategia, en la clase ClienteCorporativo se realiza una parte de lo que tiene que ver con cargar objetos de la clase ClienteCorporativo.
                 // La clase ClienteCorporativo tiene un método para cargar y otro para salvar.
                 // En este caso, la persistencia es una preocupación de la cual se ocupa la clase ClienteCorporativo
-                nuevoCliente = ClienteCorporativo.cargarDesdeJSON( cliente );
+                nuevoCliente = ClienteCorporativo.cargarDesdeJSON(cliente);
             }
-            if( !aerolinea.existeCliente( nuevoCliente.getIdentificador( ) ) )
-                aerolinea.agregarCliente( nuevoCliente );
+            if(!aerolinea.existeCliente(nuevoCliente.getIdentificador()))
+                aerolinea.agregarCliente(nuevoCliente);
             else
-                throw new ClienteRepetidoException( nuevoCliente.getTipoCliente( ), nuevoCliente.getIdentificador( ) );
+                throw new ClienteRepetidoException(nuevoCliente.getTipoCliente(), nuevoCliente.getIdentificador());
         }
     }
 
@@ -119,29 +119,29 @@ public class PersistenciaTiquetesJson implements IPersistenciaTiquetes
      * @param aerolinea La aerolínea que tiene la información
      * @param jobject El objeto JSON donde debe quedar la información de los clientes
      */
-    private void salvarClientes( Aerolinea aerolinea, JSONObject jobject )
+    private void salvarClientes(Aerolinea aerolinea, JSONObject jobject)
     {
-        JSONArray jClientes = new JSONArray( );
-        for( Cliente cliente : aerolinea.getClientes( ) )
+        JSONArray jClientes = new JSONArray();
+        for(Cliente cliente : aerolinea.getClientes())
         {
             // Acá también se utilizaron dos estrategias para salvar los clientes.
             // Para los clientes naturales, esta clase extrae la información de los objetos y la organiza para que luego sea salvada.
             // Para los clientes corporativos, la clase ClienteCorporativo hace todo lo que está en sus manos para persistir un cliente
-            if( ClienteNatural.NATURAL.equals( cliente.getTipoCliente( ) ) )
+            if(ClienteNatural.NATURAL.equals(cliente.getTipoCliente()))
             {
-                JSONObject jCliente = new JSONObject( );
-                jCliente.put( NOMBRE_CLIENTE, cliente.getIdentificador( ) );
-                jClientes.put( jCliente );
+                JSONObject jCliente = new JSONObject();
+                jCliente.put(NOMBRE_CLIENTE, cliente.getIdentificador());
+                jClientes.put(jCliente);
             }
             else
             {
-                ClienteCorporativo cc = ( ClienteCorporativo )cliente;
-                JSONObject jCliente = cc.salvarEnJSON( );
-                jClientes.put( jCliente );
+                ClienteCorporativo cc = (ClienteCorporativo)cliente;
+                JSONObject jCliente = cc.salvarEnJSON();
+                jClientes.put(jCliente);
             }
         }
 
-        jobject.put( "clientes", jClientes );
+        jobject.put("clientes", jClientes);
     }
 
     /**
@@ -151,43 +151,43 @@ public class PersistenciaTiquetesJson implements IPersistenciaTiquetes
      * @throws InformacionInconsistenteTiqueteException Lanza esta excepción si la información de alguno de los tiquetes no es consistente con el resto de elementos de la
      *         aerolínea (ej. es un tiquete para un vuelo que no existe, o fue comprado por un cliente que no existe, etc.)
      */
-    private void cargarTiquetes( Aerolinea aerolinea, JSONArray jTiquetes ) throws InformacionInconsistenteTiqueteException
+    private void cargarTiquetes(Aerolinea aerolinea, JSONArray jTiquetes) throws InformacionInconsistenteTiqueteException
     {
-        int numTiquetes = jTiquetes.length( );
-        for( int i = 0; i < numTiquetes; i++ )
+        int numTiquetes = jTiquetes.length();
+        for(int i = 0; i < numTiquetes; i++)
         {
-            JSONObject tiquete = jTiquetes.getJSONObject( i );
+            JSONObject tiquete = jTiquetes.getJSONObject(i);
 
             // Extraer y validar la información del tiquete
-            String codigoRuta = tiquete.getString( CODIGO_RUTA );
-            Ruta laRuta = aerolinea.getRuta( codigoRuta );
-            if( laRuta == null )
-                throw new InformacionInconsistenteTiqueteException( "ruta", codigoRuta );
+            String codigoRuta = tiquete.getString(CODIGO_RUTA);
+            Ruta laRuta = aerolinea.getRuta(codigoRuta);
+            if(laRuta == null)
+                throw new InformacionInconsistenteTiqueteException("ruta", codigoRuta);
 
-            String fechaVuelo = tiquete.getString( FECHA );
-            Vuelo elVuelo = aerolinea.getVuelo( codigoRuta, fechaVuelo );
-            if( elVuelo == null )
-                throw new InformacionInconsistenteTiqueteException( "vuelo", codigoRuta + " en " + fechaVuelo );
+            String fechaVuelo = tiquete.getString(FECHA);
+            Vuelo elVuelo = aerolinea.getVuelo(codigoRuta, fechaVuelo);
+            if(elVuelo == null)
+                throw new InformacionInconsistenteTiqueteException("vuelo", codigoRuta + " en " + fechaVuelo);
 
-            String codigoTiquete = tiquete.getString( CODIGO_TIQUETE );
-            boolean existe = GeneradorTiquetes.validarTiquete( codigoTiquete );
+            String codigoTiquete = tiquete.getString(CODIGO_TIQUETE);
+            boolean existe = GeneradorTiquetes.validarTiquete(codigoTiquete);
 
-            if( existe )
-                throw new InformacionInconsistenteTiqueteException( "tiquete", codigoTiquete, false );
+            if(existe)
+                throw new InformacionInconsistenteTiqueteException("tiquete", codigoTiquete, false);
 
-            int tarifa = tiquete.getInt( TARIFA );
-            boolean tiqueteUsado = tiquete.getBoolean( USADO );
+            int tarifa = tiquete.getInt(TARIFA);
+            boolean tiqueteUsado = tiquete.getBoolean(USADO);
 
-            String identificadorCliente = tiquete.getString( CLIENTE );
-            Cliente elCliente = aerolinea.getCliente( identificadorCliente );
-            if( elCliente == null )
-                throw new InformacionInconsistenteTiqueteException( "cliente", identificadorCliente );
+            String identificadorCliente = tiquete.getString(CLIENTE);
+            Cliente elCliente = aerolinea.getCliente(identificadorCliente);
+            if(elCliente == null)
+                throw new InformacionInconsistenteTiqueteException("cliente", identificadorCliente);
 
             // Construir y registrar el tiquete
-            Tiquete nuevoTiquete = new Tiquete( codigoTiquete, elVuelo, elCliente, tarifa );
-            if( tiqueteUsado )
-                nuevoTiquete.marcarComoUsado( );
-            GeneradorTiquetes.registrarTiquete( nuevoTiquete );
+            Tiquete nuevoTiquete = new Tiquete(codigoTiquete, elVuelo, elCliente, tarifa);
+            if(tiqueteUsado)
+                nuevoTiquete.marcarComoUsado();
+            GeneradorTiquetes.registrarTiquete(nuevoTiquete);
         }
     }
 
@@ -198,22 +198,22 @@ public class PersistenciaTiquetesJson implements IPersistenciaTiquetes
      * @param aerolinea La aerolínea que tiene la información
      * @param jobject El objeto JSON donde debe quedar la información de los tiquetes
      */
-    private void salvarTiquetes( Aerolinea aerolinea, JSONObject jobject )
+    private void salvarTiquetes(Aerolinea aerolinea, JSONObject jobject)
     {
-        JSONArray jTiquetes = new JSONArray( );
-        for( Tiquete tiquete : aerolinea.getTiquetes( ) )
+        JSONArray jTiquetes = new JSONArray();
+        for(Tiquete tiquete : aerolinea.getTiquetes())
         {
-            JSONObject jTiquete = new JSONObject( );
-            jTiquete.put( CODIGO_TIQUETE, tiquete.getCodigo( ) );
-            jTiquete.put( CODIGO_RUTA, tiquete.getVuelo( ).getRuta( ).getCodigoRuta( ) );
-            jTiquete.put( FECHA, tiquete.getVuelo( ).getFecha( ) );
-            jTiquete.put( TARIFA, tiquete.getTarifa( ) );
-            jTiquete.put( USADO, tiquete.esUsado( ) );
-            jTiquete.put( CLIENTE, tiquete.getCliente( ).getIdentificador( ) );
+            JSONObject jTiquete = new JSONObject();
+            jTiquete.put(CODIGO_TIQUETE, tiquete.getCodigo());
+            jTiquete.put(CODIGO_RUTA, tiquete.getVuelo().getRuta().getCodigoRuta());
+            jTiquete.put(FECHA, tiquete.getVuelo().getFecha());
+            jTiquete.put(TARIFA, tiquete.getTarifa());
+            jTiquete.put(USADO, tiquete.esUsado());
+            jTiquete.put(CLIENTE, tiquete.getCliente().getIdentificador());
 
-            jTiquetes.put( jTiquete );
+            jTiquetes.put(jTiquete);
         }
-        jobject.put( "tiquetes", jTiquetes );
+        jobject.put("tiquetes", jTiquetes);
     }
 
 }

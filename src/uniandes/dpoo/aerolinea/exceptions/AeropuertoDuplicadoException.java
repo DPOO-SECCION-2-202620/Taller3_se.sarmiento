@@ -13,12 +13,12 @@ public class AeropuertoDuplicadoException extends Exception
 
     public AeropuertoDuplicadoException(String codigo)
     {
-        super( );
+        super();
         this.codigoDuplicado = codigo;
     }
 
     @Override
-    public String getMessage( )
+    public String getMessage()
     {
         return "El código '" + codigoDuplicado + "' está repetido";
     }

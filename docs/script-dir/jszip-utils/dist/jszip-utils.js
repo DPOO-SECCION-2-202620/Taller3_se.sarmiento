@@ -24,13 +24,13 @@ JSZipUtils._getBinaryFromXHR = function (xhr) {
 function createStandardXHR() {
     try {
         return new window.XMLHttpRequest();
-    } catch( e ) {}
+    } catch(e) {}
 }
 
 function createActiveXHR() {
     try {
         return new window.ActiveXObject("Microsoft.XMLHTTP");
-    } catch( e ) {}
+    } catch(e) {}
 }
 
 // Create the request object

@@ -16,15 +16,15 @@ public class ClienteRepetidoException extends InformacionInconsistenteException
      */
     private String identificador;
 
-    public ClienteRepetidoException( String tipoCliente, String identificador )
+    public ClienteRepetidoException(String tipoCliente, String identificador)
     {
-        super( "" );
+        super("");
         this.tipoCliente = tipoCliente;
         this.identificador = identificador;
     }
 
     @Override
-    public String getMessage( )
+    public String getMessage()
     {
         return "Cliente repetido: ya existe un cliente de tipo " + tipoCliente + "  con el identificador " + this.identificador;
     }

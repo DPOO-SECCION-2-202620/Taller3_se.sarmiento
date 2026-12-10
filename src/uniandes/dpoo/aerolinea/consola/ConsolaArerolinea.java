@@ -14,32 +14,32 @@ public class ConsolaArerolinea extends ConsolaBasica
     /**
      * Es un método que corre la aplicación y realmente no hace nada interesante: sólo muestra cómo se podría utilizar la clase Aerolínea para hacer pruebas.
      */
-    public void correrAplicacion( )
+    public void correrAplicacion()
     {
         try
         {
-            unaAerolinea = new Aerolinea( );
-            // String archivo = this.pedirCadenaAlUsuario( "Digite el nombre del archivo json con la información de una aerolinea" );
+            unaAerolinea = new Aerolinea();
+            // String archivo = this.pedirCadenaAlUsuario("Digite el nombre del archivo json con la información de una aerolinea");
             String archivo = "tiquetes.json"; 
-            unaAerolinea.cargarTiquetes( "./datos/" + archivo, CentralPersistencia.JSON );
+            unaAerolinea.cargarTiquetes("./datos/" + archivo, CentralPersistencia.JSON);
         }
-        catch( TipoInvalidoException e )
-        {
-            e.printStackTrace( );
-        }
-        catch( IOException e )
+        catch(TipoInvalidoException e)
         {
             e.printStackTrace();
         }
-        catch( InformacionInconsistenteException e )
+        catch(IOException e)
+        {
+            e.printStackTrace();
+        }
+        catch(InformacionInconsistenteException e)
         {
             e.printStackTrace();
         }
     }
 
-    public static void main( String[] args )
+    public static void main(String[] args)
     {
-        ConsolaArerolinea ca = new ConsolaArerolinea( );
-        ca.correrAplicacion( );
+        ConsolaArerolinea ca = new ConsolaArerolinea();
+        ca.correrAplicacion();
     }
 }

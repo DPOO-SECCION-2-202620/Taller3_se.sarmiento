@@ -23,7 +23,7 @@ var IEBinaryToArray_ByteStr_Script =
     "   Dim lastIndex\r\n"+
     "   lastIndex = LenB(Binary)\r\n"+
     "   if lastIndex mod 2 Then\r\n"+
-    "       IEBinaryToArray_ByteStr_Last = Chr( AscB( MidB( Binary, lastIndex, 1 ) ) )\r\n"+
+    "       IEBinaryToArray_ByteStr_Last = Chr(AscB(MidB(Binary, lastIndex, 1)))\r\n"+
     "   Else\r\n"+
     "       IEBinaryToArray_ByteStr_Last = "+'""'+"\r\n"+
     "   End If\r\n"+
@@ -36,15 +36,15 @@ document.write(IEBinaryToArray_ByteStr_Script);
 global.JSZipUtils._getBinaryFromXHR = function (xhr) {
     var binary = xhr.responseBody;
     var byteMapping = {};
-    for ( var i = 0; i < 256; i++ ) {
-        for ( var j = 0; j < 256; j++ ) {
-            byteMapping[ String.fromCharCode( i + (j << 8) ) ] =
+    for (var i = 0; i < 256; i++) {
+        for (var j = 0; j < 256; j++) {
+            byteMapping[ String.fromCharCode(i + (j << 8)) ] =
                 String.fromCharCode(i) + String.fromCharCode(j);
         }
     }
     var rawBytes = IEBinaryToArray_ByteStr(binary);
     var lastChr = IEBinaryToArray_ByteStr_Last(binary);
-    return rawBytes.replace(/[\s\S]/g, function( match ) {
+    return rawBytes.replace(/[\s\S]/g, function(match) {
         return byteMapping[match];
     }) + lastChr;
 };

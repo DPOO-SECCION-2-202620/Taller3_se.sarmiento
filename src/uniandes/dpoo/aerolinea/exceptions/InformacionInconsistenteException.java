@@ -7,9 +7,9 @@ package uniandes.dpoo.aerolinea.exceptions;
 public class InformacionInconsistenteException extends Exception
 {
 
-    public InformacionInconsistenteException( String mensaje )
+    public InformacionInconsistenteException(String mensaje)
     {
-        super( mensaje );
+        super(mensaje);
     }
 
 }

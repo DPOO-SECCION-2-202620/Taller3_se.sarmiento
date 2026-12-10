@@ -245,7 +245,7 @@ function crc32(crc, buf, len, pos) {
 
     crc = crc ^ (-1);
 
-    for (var i = pos; i < end; i++ ) {
+    for (var i = pos; i < end; i++) {
         crc = (crc >>> 8) ^ t[(crc ^ buf[i]) & 0xFF];
     }
 
@@ -269,7 +269,7 @@ function crc32str(crc, str, len, pos) {
 
     crc = crc ^ (-1);
 
-    for (var i = pos; i < end; i++ ) {
+    for (var i = pos; i < end; i++) {
         crc = (crc >>> 8) ^ t[(crc ^ str.charCodeAt(i)) & 0xFF];
     }
 
@@ -1684,7 +1684,7 @@ var out = {
               opts.platform === 'freebsd' ||
               opts.platform === 'linux' ||
               opts.platform === 'sunos'
-          ) {
+         ) {
               opts.platform = "UNIX";
           }
           if (opts.platform === 'win32') {
@@ -3487,7 +3487,7 @@ exports.prepareContent = function(name, inputData, isBinary, isOptimizedBinarySt
             return external.Promise.reject(
                 new Error("Can't read the data of '" + name + "'. Is it " +
                           "in a supported JavaScript type (String, Blob, ArrayBuffer, etc) ?")
-            );
+           );
         }
         // special case : it's way easier to work with Uint8Array than with ArrayBuffer
         if (dataType === "arraybuffer") {
@@ -4166,7 +4166,7 @@ ZipObject.prototype = {
         if (
             this._data instanceof CompressedObject &&
             this._data.compression.magic === compression.magic
-        ) {
+       ) {
             return this._data.getCompressedWorker();
         } else {
             var result = this._decompressWorker();
@@ -4724,7 +4724,7 @@ function Deflate(options) {
     opt.windowBits,
     opt.memLevel,
     opt.strategy
-  );
+ );
 
   if (status !== Z_OK) {
     throw new Error(msg[status]);
@@ -5106,7 +5106,7 @@ function Inflate(options) {
   var status  = zlib_inflate.inflateInit2(
     this.strm,
     opt.windowBits
-  );
+ );
 
   if (status !== c.Z_OK) {
     throw new Error(msg[status]);
@@ -7320,7 +7320,7 @@ function deflate(strm, flush) {
                     (!s.gzhead.extra ? 0 : 4) +
                     (!s.gzhead.name ? 0 : 8) +
                     (!s.gzhead.comment ? 0 : 16)
-                );
+               );
         put_byte(s, s.gzhead.time & 0xff);
         put_byte(s, (s.gzhead.time >> 8) & 0xff);
         put_byte(s, (s.gzhead.time >> 16) & 0xff);
@@ -7622,7 +7622,7 @@ function deflateEnd(strm) {
     status !== HCRC_STATE &&
     status !== BUSY_STATE &&
     status !== FINISH_STATE
-  ) {
+ ) {
     return err(strm, Z_STREAM_ERROR);
   }
 
@@ -8786,7 +8786,7 @@ function inflate(strm, flush) {
               copy,
               /*len + copy > state.head.extra_max - len ? state.head.extra_max : copy,*/
               len
-            );
+           );
             //zmemcpy(state.head.extra + len, next,
             //        len + copy > state.head.extra_max ?
             //        state.head.extra_max - len : copy);

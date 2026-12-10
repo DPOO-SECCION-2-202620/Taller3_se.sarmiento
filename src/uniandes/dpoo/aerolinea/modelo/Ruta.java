@@ -16,7 +16,7 @@ public class Ruta
 	private Aeropuerto origen;
 
 	
-    public Ruta( Aeropuerto origen, Aeropuerto destino, String horaLlegada, String horaSalida, String codigoRuta) {
+    public Ruta(Aeropuerto origen, Aeropuerto destino, String horaLlegada, String horaSalida, String codigoRuta) {
 		super();
 		this.codigoRuta = codigoRuta;
 		this.destino = destino;
@@ -32,9 +32,9 @@ public class Ruta
      * @param horaCompleta Una cadena con una hora, donde los minutos siempre ocupan los dos últimos caracteres
      * @return Una cantidad de minutos entre 0 y 59
      */
-    public static int getMinutos( String horaCompleta )
+    public static int getMinutos(String horaCompleta)
     {
-        int minutos = Integer.parseInt( horaCompleta ) % 100;
+        int minutos = Integer.parseInt(horaCompleta) % 100;
         return minutos;
     }
 
@@ -45,9 +45,9 @@ public class Ruta
      * @param horaCompleta Una cadena con una hora, donde los minutos siempre ocupan los dos últimos caracteres
      * @return Una cantidad de horas entre 0 y 23
      */
-    public static int getHoras( String horaCompleta )
+    public static int getHoras(String horaCompleta)
     {
-        int horas = Integer.parseInt( horaCompleta ) / 100;
+        int horas = Integer.parseInt(horaCompleta) / 100;
         return horas;
     }
 

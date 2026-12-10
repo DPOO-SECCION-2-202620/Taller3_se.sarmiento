@@ -39,8 +39,8 @@ public class ClienteCorporativo extends Cliente
      */
     public static ClienteCorporativo cargarDesdeJSON(JSONObject cliente)
     {
-        String nombreEmpresa = cliente.getString( "nombreEmpresa" );
-        int tam = cliente.getInt( "tamanoEmpresa" );
+        String nombreEmpresa = cliente.getString("nombreEmpresa");
+        int tam = cliente.getInt("tamanoEmpresa");
         return new ClienteCorporativo(nombreEmpresa, tam);
     }
 
@@ -48,12 +48,12 @@ public class ClienteCorporativo extends Cliente
      * Salva este objeto de tipo ClienteCorporativo dentro de un objeto JSONObject para que ese objeto se almacene en un archivo
      * @return El objeto JSON con toda la información del cliente corporativo
      */
-    public JSONObject salvarEnJSON( )
+    public JSONObject salvarEnJSON()
     {
-        JSONObject jobject = new JSONObject( );
-        jobject.put( "nombreEmpresa", this.nombreEmpresa );
-        jobject.put( "tamanoEmpresa", this.tamanoEmpresa );
-        jobject.put( "tipo", CORPORATIVO );
+        JSONObject jobject = new JSONObject();
+        jobject.put("nombreEmpresa", this.nombreEmpresa);
+        jobject.put("tamanoEmpresa", this.tamanoEmpresa);
+        jobject.put("tipo", CORPORATIVO);
         return jobject;
     }
 

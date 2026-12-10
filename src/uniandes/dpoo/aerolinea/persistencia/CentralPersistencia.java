@@ -24,7 +24,7 @@ public class CentralPersistencia
      * @return El objeto que debería usarse para cargar y salvar la información
      * @throws TipoInvalidoException Se lanza esta excepción si se utiliza un tipo de archivo que no es válido
      */
-    public static IPersistenciaAerolinea getPersistenciaAerolinea( String tipoArchivo ) throws TipoInvalidoException
+    public static IPersistenciaAerolinea getPersistenciaAerolinea(String tipoArchivo) throws TipoInvalidoException
     {
     	if(tipoArchivo.equals(JSON))
         {
@@ -49,11 +49,11 @@ public class CentralPersistencia
      * @return  El objeto que debería usarse para cargar y salvar la información
      * @throws TipoInvalidoException Se lanza esta excepción si se utiliza un tipo de archivo que no es válido
      */
-    public static IPersistenciaTiquetes getPersistenciaTiquetes( String tipoArchivo ) throws TipoInvalidoException
+    public static IPersistenciaTiquetes getPersistenciaTiquetes(String tipoArchivo) throws TipoInvalidoException
     {
-        if( JSON.equals( tipoArchivo ) )
-            return new PersistenciaTiquetesJson( );
+        if(JSON.equals(tipoArchivo))
+            return new PersistenciaTiquetesJson();
         else
-            throw new TipoInvalidoException( tipoArchivo );
+            throw new TipoInvalidoException(tipoArchivo);
     }
 }

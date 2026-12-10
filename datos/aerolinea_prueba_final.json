@@ -1,0 +1,41 @@
+{
+  "aviones": [{
+    "nombre": "Boeing737",
+    "capacidad": 150
+  }],
+  "aeropuertos": [
+    {
+      "codigo": "BOG",
+      "latitud": 4.7,
+      "longitud": -74.14,
+      "nombreCiudad": "Bogotá",
+      "nombre": "El Dorado"
+    },
+    {
+      "codigo": "MDE",
+      "latitud": 6.16,
+      "longitud": -75.42,
+      "nombreCiudad": "Medellín",
+      "nombre": "JMC"
+    }
+  ],
+  "vuelos": [
+    {
+      "fecha": "2024-11-05",
+      "codigoRuta": "4558",
+      "avion": "Boeing737"
+    },
+    {
+      "fecha": "2024-11-06",
+      "codigoRuta": "4558",
+      "avion": "Boeing737"
+    }
+  ],
+  "rutas": [{
+    "codigoRuta": "4558",
+    "horaLlegada": "0900",
+    "origen": "BOG",
+    "destino": "MDE",
+    "horaSalida": "0800"
+  }]
+}

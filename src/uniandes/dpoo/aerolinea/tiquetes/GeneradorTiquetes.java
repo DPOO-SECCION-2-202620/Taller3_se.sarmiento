@@ -16,7 +16,7 @@ public class GeneradorTiquetes
      * 
      * Este conjunto se utiliza para no correr el riesgo de repetir un código.
      */
-    private static Set<String> codigos = new HashSet<String>( );
+    private static Set<String> codigos = new HashSet<String>();
 
     /**
      * Construye un nuevo tiquete con los datos dados y con un identificador que corresponde a una cadena con 7 dígitos
@@ -25,17 +25,17 @@ public class GeneradorTiquetes
      * @param tarifa El valor que se le cobró al cliente por el tiquete
      * @return El nuevo tiquete, inicializado con un código único
      */
-    public static Tiquete generarTiquete( Vuelo vuelo, Cliente cliente, int tarifa )
+    public static Tiquete generarTiquete(Vuelo vuelo, Cliente cliente, int tarifa)
     {
-        int numero = ( int ) ( Math.random( ) * 10e7 );
+        int numero = (int) (Math.random() * 10e7);
         String codigo = "" + numero;
-        while( codigos.contains( codigo ) )
+        while(codigos.contains(codigo))
         {
-            numero = ( int ) ( Math.random( ) * 10e7 );
+            numero = (int) (Math.random() * 10e7);
             codigo = "" + numero;
         }
 
-        while( codigo.length( ) < 7 )
+        while(codigo.length() < 7)
             codigo = "0" + codigo;
 
         return new Tiquete(codigo, vuelo, cliente, tarifa);
@@ -45,7 +45,7 @@ public class GeneradorTiquetes
      * Registra que un cierto tiquete ya fue vendido, para que el generador de tiquetes no vaya a generar otro tiquete con el mismo código
      * @param unTiquete El tiquete existente
      */
-    public static void registrarTiquete( Tiquete unTiquete )
+    public static void registrarTiquete(Tiquete unTiquete)
     {
     	String codigo = unTiquete.getCodigo();
     	codigos.add(codigo);
@@ -56,7 +56,7 @@ public class GeneradorTiquetes
      * @param codigoTiquete El código que se quiere consultar
      * @return Retorna true si ya se tenía registrado un tiquete con el código dado
      */
-    public static boolean validarTiquete( String codigoTiquete )
+    public static boolean validarTiquete(String codigoTiquete)
     {
     	return codigos.contains(codigoTiquete);
     }

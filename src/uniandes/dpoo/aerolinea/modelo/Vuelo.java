@@ -20,12 +20,12 @@ public class Vuelo{
 	
 	private Map<String, Tiquete> tiquetes;
 	
-	public Vuelo(Ruta rutas, String fecha, Avion avion) {
+	public Vuelo(Ruta ruta, String fecha, Avion avion) {
 		super();
 		this.avion = avion;
 		this.fecha = fecha;
-		this.ruta = rutas;
-		this.tiquetes = new HashMap<String, Tiquete>( );
+		this.ruta = ruta;
+		this.tiquetes = new HashMap<String, Tiquete>();
 	}
 
 	public Avion getAvion() {

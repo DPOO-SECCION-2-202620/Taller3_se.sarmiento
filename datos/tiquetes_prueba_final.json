@@ -1,0 +1,35 @@
+{
+  "clientes": [
+    {
+      "tipo": "Corporativo",
+      "tamanoEmpresa": 2,
+      "nombreEmpresa": "Boeing"
+    },
+    {
+      "tipo": "Corporativo",
+      "tamanoEmpresa": 3,
+      "nombreEmpresa": "Apple"
+    },
+    {"nombre": "Bob"},
+    {"nombre": "Alice"},
+    {"nombre": "cliente_prueba_1"}
+  ],
+  "tiquetes": [
+    {
+      "fecha": "2024-11-06",
+      "tarifa": 165120,
+      "cliente": "cliente_prueba_1",
+      "codigoRuta": "4558",
+      "usado": true,
+      "codigoTiquete": "44249425"
+    },
+    {
+      "fecha": "2024-11-06",
+      "tarifa": 165120,
+      "cliente": "cliente_prueba_1",
+      "codigoRuta": "4558",
+      "usado": true,
+      "codigoTiquete": "30339755"
+    }
+  ]
+}

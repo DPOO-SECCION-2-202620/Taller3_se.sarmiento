@@ -30,7 +30,7 @@ public abstract class CalculadoraTarifas {
 	}
 	
 	public int calcularTarifa(Vuelo vuelo, Cliente cliente) {
-		int costoBase = calcularCostoBase( vuelo, cliente );
+		int costoBase = calcularCostoBase(vuelo, cliente);
 	    double porcentajeDescuento = calcularPorcentajeDescuento(cliente);
 	    int costoConDescuento = costoBase - (int)(costoBase * porcentajeDescuento);
 	    int impuestos = calcularValorImpuestos(costoConDescuento);
